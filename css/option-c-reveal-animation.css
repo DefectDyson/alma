@@ -1,0 +1,332 @@
+/* Option C: Progressive Reveal Animation System */
+/* Replaces scroll-effects.css with reveal animation solution */
+
+/* Disable scrolling entirely */
+.story-panel {
+    overflow: hidden;
+    scroll-behavior: smooth;
+    position: relative;
+}
+
+/* Remove the bad fade gradient */
+.story-panel::before {
+    display: none;
+}
+
+/* Container for reveal system */
+.soul-swarm-container {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 180px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 40px;
+    gap: 20px;
+    box-sizing: border-box;
+}
+
+/* Always visible headline */
+.soul-headline {
+    position: relative;
+    width: 100%;
+    max-width: none; /* Use full available width */
+    background: linear-gradient(90deg, #d4af37 0%, #ffb6c1 50%, #ff6b6b 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: clamp(18px, 2.8vw, 36px);
+    font-weight: 300;
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+    font-style: italic;
+    text-align: center;
+    animation: goldShimmer 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.3));
+    z-index: 10;
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reveal system for text content */
+.soul-text-swarm {
+    position: relative;
+    width: 100%;
+    max-width: none; /* Use full available width */
+    background: linear-gradient(90deg, #d4af37 0%, #ffb6c1 50%, #ff6b6b 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: clamp(12px, 1.6vw, 20px);
+    font-weight: 300;
+    letter-spacing: 0.3px;
+    line-height: 1.6;
+    font-style: normal;
+    text-align: center;
+    animation: goldShimmer 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.2));
+    z-index: 10;
+    max-height: calc(50vh);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Text reveal states */
+.soul-text-swarm.collapsed {
+    max-height: calc(25vh);
+}
+
+.soul-text-swarm.collapsed::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(to top,
+        rgba(26, 15, 15, 1) 0%,
+        rgba(26, 15, 15, 0.8) 40%,
+        transparent 100%);
+    pointer-events: none;
+    z-index: 5;
+}
+
+.soul-text-swarm.expanded {
+    max-height: calc(60vh);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(212, 175, 55, 0.5) transparent;
+}
+
+.soul-text-swarm.expanded::-webkit-scrollbar {
+    width: 4px;
+}
+
+.soul-text-swarm.expanded::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.soul-text-swarm.expanded::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.4);
+    border-radius: 2px;
+}
+
+.soul-text-swarm.expanded::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.6);
+}
+
+/* Canvas list reveal animation */
+.canvas-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-height: calc(50vh);
+}
+
+.canvas-item {
+    font-size: clamp(11px, 1.4vw, 18px);
+    line-height: 1.4;
+    text-align: center;
+    margin: 0;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: revealItem 0.6s ease forwards;
+}
+
+.canvas-item:nth-child(1) { animation-delay: 0.1s; }
+.canvas-item:nth-child(2) { animation-delay: 0.2s; }
+.canvas-item:nth-child(3) { animation-delay: 0.3s; }
+.canvas-item:nth-child(4) { animation-delay: 0.4s; }
+.canvas-item:nth-child(5) { animation-delay: 0.5s; }
+.canvas-item:nth-child(6) { animation-delay: 0.6s; }
+.canvas-item:nth-child(7) { animation-delay: 0.7s; }
+.canvas-item:nth-child(8) { animation-delay: 0.8s; }
+
+@keyframes revealItem {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Reveal control button */
+.reveal-control {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(26, 15, 15, 0.9);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 25px;
+    padding: 12px 24px;
+    color: rgba(212, 175, 55, 0.8);
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.reveal-control:hover {
+    background: rgba(212, 175, 55, 0.1);
+    border-color: rgba(212, 175, 55, 0.6);
+    color: #d4af37;
+    transform: translateX(-50%) translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+}
+
+.reveal-control::after {
+    content: "↓";
+    font-size: 14px;
+    transition: transform 0.3s ease;
+}
+
+.reveal-control.expanded::after {
+    transform: rotate(180deg);
+}
+
+.reveal-control.expanded {
+    opacity: 0.7;
+}
+
+/* Paragraph reveal animation for long text */
+.soul-text-swarm p,
+.soul-text-swarm .text-segment {
+    opacity: 0;
+    transform: translateY(15px);
+    animation: revealText 0.8s ease forwards;
+}
+
+.soul-text-swarm .text-segment:nth-of-type(1) { animation-delay: 0.2s; }
+.soul-text-swarm .text-segment:nth-of-type(2) { animation-delay: 0.4s; }
+.soul-text-swarm .text-segment:nth-of-type(3) { animation-delay: 0.6s; }
+
+@keyframes revealText {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Fill gap interaction - ZUZANA BOLD STYLE */
+.fill-gap {
+    display: inline-block;
+    border-bottom: 3px dotted #FF0000;
+    min-width: 80px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    padding: 0 4px;
+    color: #FF0000 !important;
+    font-weight: 700 !important;
+    -webkit-text-fill-color: #FF0000 !important;
+    background: none !important;
+}
+
+.fill-gap:hover {
+    border-bottom-color: #FF0000;
+    background-color: rgba(255, 0, 0, 0.1) !important;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.fill-gap.filled {
+    border-bottom: none;
+    font-style: normal;
+    min-width: auto;
+    transition: all 0.2s ease;
+    -webkit-text-fill-color: #FF0000 !important;
+    background: none !important;
+    color: #FF0000 !important;
+    font-weight: 900 !important;
+    text-transform: uppercase !important;
+    animation: fillReveal 0.4s ease;
+}
+
+@keyframes fillReveal {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+/* Remove mix-blend-mode issue */
+.section-page.active ~ nav {
+    mix-blend-mode: normal;
+}
+
+/* Story container */
+.story-container {
+    position: absolute;
+    top: 90px;
+    bottom: 60px;
+    left: 180px;
+    right: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    overflow: hidden;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .soul-swarm-container {
+        height: calc(100vh - 160px);
+        padding: 20px;
+        gap: 15px;
+    }
+    
+    .soul-headline {
+        font-size: clamp(16px, 4vw, 28px);
+    }
+    
+    .soul-text-swarm {
+        font-size: clamp(11px, 2.5vw, 18px);
+        max-height: calc(45vh);
+    }
+    
+    .soul-text-swarm.collapsed {
+        max-height: calc(30vh);
+    }
+    
+    .soul-text-swarm.expanded {
+        max-height: calc(55vh);
+    }
+    
+    .story-container {
+        top: 80px;
+        bottom: 60px;
+        left: 20px;
+        right: 20px;
+    }
+    
+    .reveal-control {
+        bottom: 15px;
+        padding: 10px 20px;
+        font-size: 11px;
+    }
+}

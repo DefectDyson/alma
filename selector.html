@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Experience</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .selector-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            height: 100vh;
+            width: 100vw;
+        }
+        
+        .version-option {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            background: #fff;
+            color: #000;
+        }
+        
+        .version-option:hover {
+            background: #000;
+            color: #fff;
+        }
+        
+        .title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+        
+        .subtitle {
+            font-size: 0.8rem;
+            margin-top: 10px;
+            opacity: 0.8;
+            font-weight: 100;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="selector-container">
+        <div class="version-option" onclick="window.location.href='/original'">
+            <div class="title">
+                Original
+                <div class="subtitle">Dark & Mysterious</div>
+            </div>
+        </div>
+        
+        <div class="version-option" onclick="window.location.href='/editorial'">
+            <div class="title">
+                Editorial
+                <div class="subtitle">Black & White Magazine</div>
+            </div>
+        </div>
+        
+        <div class="version-option" onclick="window.location.href='/vibrant'">
+            <div class="title">
+                Vibrant
+                <div class="subtitle">Bold & Playful</div>
+            </div>
+        </div>
+        
+        <div class="version-option" onclick="window.location.href='/minimal'">
+            <div class="title">
+                Minimal
+                <div class="subtitle">Clean & Elegant</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

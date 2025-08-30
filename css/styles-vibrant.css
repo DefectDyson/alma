@@ -1,0 +1,1192 @@
+/* SOPHISTICATED LUXURIOUS STYLE - ZUZANA CUKER'S ELEGANT REBELLION */
+
+/* RESET & BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Playfair Display', 'Georgia', serif;
+    background: #000000;
+    color: #D4AF37;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* INK IN WATER BACKGROUND */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #000000;
+    pointer-events: none;
+    z-index: -1;
+    will-change: transform;
+}
+
+.ink-water-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 20% 50%, rgba(74, 14, 14, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(139, 26, 26, 0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at 40% 80%, rgba(74, 14, 14, 0.4) 0%, transparent 50%);
+}
+
+/* ORGANIC INK BLOBS */
+.ink-blob {
+    position: absolute;
+    will-change: transform, opacity, filter;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+    filter: blur(2px);
+    mix-blend-mode: screen;
+}
+
+/* INK BLOB 1 - Large organic shape */
+.blob-1 {
+    width: 500px;
+    height: 400px;
+    top: 5%;
+    left: 10%;
+    background: radial-gradient(ellipse 60% 80% at 30% 40%, #4A0E0E 0%, #8B1A1A 40%, transparent 70%);
+    border-radius: 50% 30% 70% 20% / 60% 40% 80% 30%;
+    opacity: 0.6;
+    animation: inkFlow1 35s ease-in-out infinite;
+    transform-origin: center;
+    filter: blur(3px);
+    mix-blend-mode: multiply;
+}
+
+/* INK BLOB 2 - Medium flowing shape */
+.blob-2 {
+    width: 350px;
+    height: 280px;
+    top: 25%;
+    right: 15%;
+    background: radial-gradient(ellipse 70% 50% at 60% 30%, #660000 0%, #4A0E0E 60%, transparent 80%);
+    border-radius: 40% 60% 30% 70% / 50% 30% 60% 40%;
+    opacity: 0.4;
+    animation: inkFlow2 42s ease-in-out infinite reverse;
+    transform-origin: center;
+    filter: blur(4px);
+    mix-blend-mode: overlay;
+}
+
+/* INK BLOB 3 - Small dispersing cloud */
+.blob-3 {
+    width: 280px;
+    height: 200px;
+    bottom: 20%;
+    left: 8%;
+    background: radial-gradient(ellipse 80% 60% at 40% 50%, #8B1A1A 0%, #4A0E0E 30%, transparent 70%);
+    border-radius: 60% 40% 80% 20% / 30% 70% 40% 60%;
+    opacity: 0.5;
+    animation: inkFlow3 28s ease-in-out infinite;
+    transform-origin: 40% 60%;
+    filter: blur(2px);
+    mix-blend-mode: screen;
+}
+
+/* INK BLOB 4 - Flowing tendril */
+.blob-4 {
+    width: 400px;
+    height: 180px;
+    top: 55%;
+    right: 10%;
+    background: radial-gradient(ellipse 90% 40% at 30% 60%, #660000 0%, #8B1A1A 50%, transparent 80%);
+    border-radius: 80% 20% 60% 40% / 40% 60% 20% 80%;
+    opacity: 0.3;
+    animation: inkFlow4 50s ease-in-out infinite reverse;
+    transform-origin: 60% 40%;
+    filter: blur(5px);
+    mix-blend-mode: multiply;
+}
+
+/* INK BLOB 5 - Floating droplet */
+.blob-5 {
+    width: 200px;
+    height: 160px;
+    top: 12%;
+    left: 45%;
+    background: radial-gradient(ellipse 50% 70% at 50% 40%, #4A0E0E 0%, #660000 40%, transparent 70%);
+    border-radius: 70% 30% 50% 50% / 60% 40% 60% 40%;
+    opacity: 0.35;
+    animation: inkFlow5 32s ease-in-out infinite;
+    transform-origin: center;
+    filter: blur(3px);
+    mix-blend-mode: overlay;
+}
+
+/* INK BLOB 6 - Heavy concentration */
+.blob-6 {
+    width: 380px;
+    height: 320px;
+    bottom: 8%;
+    right: 30%;
+    background: radial-gradient(ellipse 60% 70% at 40% 30%, #8B1A1A 0%, #4A0E0E 35%, transparent 65%);
+    border-radius: 30% 70% 20% 80% / 50% 30% 70% 50%;
+    opacity: 0.45;
+    animation: inkFlow6 38s ease-in-out infinite reverse;
+    transform-origin: center;
+    filter: blur(4px);
+    mix-blend-mode: multiply;
+}
+
+/* INK BLOB 7 - Wispy trail */
+.blob-7 {
+    width: 500px;
+    height: 120px;
+    top: 35%;
+    left: 25%;
+    background: radial-gradient(ellipse 80% 30% at 60% 50%, #660000 0%, #4A0E0E 60%, transparent 80%);
+    border-radius: 90% 10% 80% 20% / 30% 70% 30% 70%;
+    opacity: 0.25;
+    animation: inkFlow7 45s ease-in-out infinite;
+    transform-origin: 70% 50%;
+    filter: blur(6px);
+    mix-blend-mode: screen;
+}
+
+/* INK BLOB 8 - Dense spiral */
+.blob-8 {
+    width: 300px;
+    height: 380px;
+    top: 3%;
+    right: 5%;
+    background: radial-gradient(ellipse 50% 80% at 40% 60%, #8B1A1A 0%, #660000 30%, #4A0E0E 50%, transparent 75%);
+    border-radius: 20% 80% 60% 40% / 70% 30% 60% 40%;
+    opacity: 0.4;
+    animation: inkFlow8 40s ease-in-out infinite reverse;
+    transform-origin: 50% 60%;
+    filter: blur(3px);
+    mix-blend-mode: overlay;
+}
+
+/* INK BLOB 9 - Delicate wisp */
+.blob-9 {
+    width: 180px;
+    height: 220px;
+    bottom: 25%;
+    left: 55%;
+    background: radial-gradient(ellipse 40% 60% at 50% 40%, #4A0E0E 0%, #660000 50%, transparent 75%);
+    border-radius: 50% 50% 70% 30% / 60% 40% 50% 50%;
+    opacity: 0.3;
+    animation: inkFlow9 30s ease-in-out infinite;
+    transform-origin: 50% 70%;
+    filter: blur(4px);
+    mix-blend-mode: multiply;
+}
+
+/* INK BLOB 10 - Final dispersion */
+.blob-10 {
+    width: 240px;
+    height: 140px;
+    bottom: 5%;
+    left: 38%;
+    background: radial-gradient(ellipse 70% 50% at 30% 60%, #660000 0%, #8B1A1A 40%, transparent 70%);
+    border-radius: 80% 20% 60% 40% / 40% 60% 40% 60%;
+    opacity: 0.2;
+    animation: inkFlow10 35s ease-in-out infinite reverse;
+    transform-origin: center;
+    filter: blur(5px);
+    mix-blend-mode: color-burn;
+}
+
+/* SHIMMER EFFECTS */
+.shard-1::before,
+.shard-2::before,
+.shard-5::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.2) 50%, transparent 70%);
+    clip-path: inherit;
+    animation: shimmer 8s ease-in-out infinite;
+}
+
+/* ORGANIC INK FLOW ANIMATIONS */
+@keyframes inkFlow1 {
+    0% { 
+        transform: scale(1) rotate(0deg);
+        border-radius: 50% 30% 70% 20% / 60% 40% 80% 30%;
+        filter: blur(3px);
+    }
+    33% { 
+        transform: scale(1.1) rotate(1deg);
+        border-radius: 60% 40% 60% 40% / 70% 30% 60% 40%;
+        filter: blur(4px);
+    }
+    66% { 
+        transform: scale(0.9) rotate(-1deg);
+        border-radius: 40% 60% 80% 20% / 50% 70% 40% 60%;
+        filter: blur(2px);
+    }
+    100% { 
+        transform: scale(1) rotate(0deg);
+        border-radius: 50% 30% 70% 20% / 60% 40% 80% 30%;
+        filter: blur(3px);
+    }
+}
+
+@keyframes inkFlow2 {
+    0% { 
+        transform: scale(1) translateX(0px);
+        border-radius: 40% 60% 30% 70% / 50% 30% 60% 40%;
+        opacity: 0.4;
+    }
+    50% { 
+        transform: scale(1.15) translateX(10px);
+        border-radius: 60% 40% 70% 30% / 40% 60% 30% 70%;
+        opacity: 0.3;
+    }
+    100% { 
+        transform: scale(1) translateX(0px);
+        border-radius: 40% 60% 30% 70% / 50% 30% 60% 40%;
+        opacity: 0.4;
+    }
+}
+
+@keyframes inkFlow3 {
+    0% { 
+        transform: scale(1) translateY(0px);
+        border-radius: 60% 40% 80% 20% / 30% 70% 40% 60%;
+        filter: blur(2px);
+    }
+    40% { 
+        transform: scale(1.2) translateY(-8px);
+        border-radius: 70% 30% 60% 40% / 50% 50% 70% 30%;
+        filter: blur(3px);
+    }
+    80% { 
+        transform: scale(0.8) translateY(5px);
+        border-radius: 50% 50% 90% 10% / 40% 80% 20% 60%;
+        filter: blur(1px);
+    }
+    100% { 
+        transform: scale(1) translateY(0px);
+        border-radius: 60% 40% 80% 20% / 30% 70% 40% 60%;
+        filter: blur(2px);
+    }
+}
+
+@keyframes inkFlow4 {
+    0% { 
+        transform: scale(1) rotate(0deg) translateX(0px);
+        border-radius: 80% 20% 60% 40% / 40% 60% 20% 80%;
+        opacity: 0.3;
+    }
+    30% { 
+        transform: scale(1.1) rotate(-0.5deg) translateX(15px);
+        border-radius: 60% 40% 80% 20% / 60% 40% 40% 60%;
+        opacity: 0.4;
+    }
+    70% { 
+        transform: scale(0.9) rotate(0.5deg) translateX(-10px);
+        border-radius: 90% 10% 50% 50% / 20% 80% 60% 40%;
+        opacity: 0.2;
+    }
+    100% { 
+        transform: scale(1) rotate(0deg) translateX(0px);
+        border-radius: 80% 20% 60% 40% / 40% 60% 20% 80%;
+        opacity: 0.3;
+    }
+}
+
+@keyframes inkFlow5 {
+    0% { 
+        transform: scale(1);
+        border-radius: 70% 30% 50% 50% / 60% 40% 60% 40%;
+        filter: blur(3px);
+    }
+    25% { 
+        transform: scale(1.05);
+        border-radius: 50% 50% 70% 30% / 40% 60% 50% 50%;
+        filter: blur(4px);
+    }
+    50% { 
+        transform: scale(0.95);
+        border-radius: 80% 20% 60% 40% / 70% 30% 70% 30%;
+        filter: blur(2px);
+    }
+    75% { 
+        transform: scale(1.02);
+        border-radius: 40% 60% 80% 20% / 50% 50% 40% 60%;
+        filter: blur(3px);
+    }
+    100% { 
+        transform: scale(1);
+        border-radius: 70% 30% 50% 50% / 60% 40% 60% 40%;
+        filter: blur(3px);
+    }
+}
+
+@keyframes inkFlow6 {
+    0% { 
+        transform: scale(1) translateY(0px);
+        border-radius: 30% 70% 20% 80% / 50% 30% 70% 50%;
+        opacity: 0.45;
+    }
+    20% { 
+        transform: scale(1.08) translateY(-5px);
+        border-radius: 50% 50% 40% 60% / 60% 40% 50% 50%;
+        opacity: 0.5;
+    }
+    40% { 
+        transform: scale(0.92) translateY(3px);
+        border-radius: 70% 30% 60% 40% / 40% 60% 30% 70%;
+        opacity: 0.4;
+    }
+    60% { 
+        transform: scale(1.05) translateY(-2px);
+        border-radius: 20% 80% 50% 50% / 70% 30% 60% 40%;
+        opacity: 0.48;
+    }
+    80% { 
+        transform: scale(0.95) translateY(4px);
+        border-radius: 60% 40% 80% 20% / 30% 70% 40% 60%;
+        opacity: 0.42;
+    }
+    100% { 
+        transform: scale(1) translateY(0px);
+        border-radius: 30% 70% 20% 80% / 50% 30% 70% 50%;
+        opacity: 0.45;
+    }
+}
+
+@keyframes inkFlow7 {
+    0% { 
+        transform: scale(1) skewX(0deg);
+        border-radius: 90% 10% 80% 20% / 30% 70% 30% 70%;
+        filter: blur(6px);
+    }
+    25% { 
+        transform: scale(1.1) skewX(2deg);
+        border-radius: 80% 20% 90% 10% / 40% 60% 20% 80%;
+        filter: blur(5px);
+    }
+    50% { 
+        transform: scale(0.9) skewX(0deg);
+        border-radius: 95% 5% 70% 30% / 20% 80% 40% 60%;
+        filter: blur(7px);
+    }
+    75% { 
+        transform: scale(1.05) skewX(-2deg);
+        border-radius: 70% 30% 95% 5% / 50% 50% 10% 90%;
+        filter: blur(4px);
+    }
+    100% { 
+        transform: scale(1) skewX(0deg);
+        border-radius: 90% 10% 80% 20% / 30% 70% 30% 70%;
+        filter: blur(6px);
+    }
+}
+
+@keyframes inkFlow8 {
+    0% { 
+        transform: scale(1) rotate(0deg);
+        border-radius: 20% 80% 60% 40% / 70% 30% 60% 40%;
+        filter: blur(3px);
+    }
+    30% { 
+        transform: scale(1.12) rotate(-1deg);
+        border-radius: 40% 60% 80% 20% / 50% 50% 40% 60%;
+        filter: blur(2px);
+    }
+    60% { 
+        transform: scale(0.88) rotate(1deg);
+        border-radius: 80% 20% 40% 60% / 30% 70% 50% 50%;
+        filter: blur(4px);
+    }
+    100% { 
+        transform: scale(1) rotate(0deg);
+        border-radius: 20% 80% 60% 40% / 70% 30% 60% 40%;
+        filter: blur(3px);
+    }
+}
+
+@keyframes inkFlow9 {
+    0% { 
+        transform: scale(1) translateY(0px);
+        border-radius: 50% 50% 70% 30% / 60% 40% 50% 50%;
+        opacity: 0.3;
+    }
+    33% { 
+        transform: scale(1.1) translateY(-10px);
+        border-radius: 70% 30% 50% 50% / 40% 60% 70% 30%;
+        opacity: 0.4;
+    }
+    66% { 
+        transform: scale(0.9) translateY(8px);
+        border-radius: 30% 70% 80% 20% / 70% 30% 40% 60%;
+        opacity: 0.25;
+    }
+    100% { 
+        transform: scale(1) translateY(0px);
+        border-radius: 50% 50% 70% 30% / 60% 40% 50% 50%;
+        opacity: 0.3;
+    }
+}
+
+@keyframes inkFlow10 {
+    0% { 
+        transform: scale(1);
+        border-radius: 80% 20% 60% 40% / 40% 60% 40% 60%;
+        opacity: 0.2;
+    }
+    20% { 
+        transform: scale(1.08);
+        border-radius: 60% 40% 80% 20% / 60% 40% 60% 40%;
+        opacity: 0.25;
+    }
+    40% { 
+        transform: scale(0.95);
+        border-radius: 90% 10% 50% 50% / 30% 70% 50% 50%;
+        opacity: 0.18;
+    }
+    60% { 
+        transform: scale(1.03);
+        border-radius: 50% 50% 90% 10% / 70% 30% 30% 70%;
+        opacity: 0.22;
+    }
+    80% { 
+        transform: scale(0.98);
+        border-radius: 70% 30% 70% 30% / 50% 50% 80% 20%;
+        opacity: 0.19;
+    }
+    100% { 
+        transform: scale(1);
+        border-radius: 80% 20% 60% 40% / 40% 60% 40% 60%;
+        opacity: 0.2;
+    }
+}
+
+@keyframes shimmer {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+}
+
+/* BACK BUTTON */
+.back-button {
+    position: fixed;
+    top: 30px;
+    left: 30px;
+    z-index: 1000;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    color: #D4AF37;
+    background: rgba(74, 14, 14, 0.9);
+    padding: 12px 20px;
+    border-radius: 2px;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(15px) saturate(1.2);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    font-family: 'Inter', sans-serif;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.back-button:hover {
+    background: rgba(212, 175, 55, 0.2);
+    transform: translateX(-5px);
+    box-shadow: 0 8px 30px rgba(212, 175, 55, 0.3);
+    border-color: #FFD700;
+    color: #FFD700;
+}
+
+/* CHAOS CONTAINER - THE REVOLUTIONARY LAYOUT */
+.chaos-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+}
+
+/* DIAGONAL TITLE BREAKING BOUNDARIES */
+.diagonal-title {
+    position: absolute;
+    top: 15%;
+    left: 5%;
+    z-index: 50;
+    transform: rotate(-5deg);
+    animation: titleElegance 8s ease-in-out infinite;
+}
+
+.broken-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    line-height: 0.8;
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.title-zuzi {
+    display: block;
+    font-size: clamp(80px, 10vw, 140px);
+    color: #FFFFFF;
+    letter-spacing: 8px;
+    margin-bottom: -20px;
+    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.8), 
+                 0 0 30px rgba(212, 175, 55, 0.3);
+}
+
+.title-secrets {
+    display: block;
+    font-size: clamp(70px, 9vw, 120px);
+    color: #FFFFFF;
+    letter-spacing: 12px;
+    font-style: italic;
+    transform: translateX(50px);
+    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.8), 
+                 0 0 30px rgba(212, 175, 55, 0.3);
+}
+
+@keyframes titleElegance {
+    0%, 100% {
+        transform: rotate(-5deg) scale(1);
+        filter: brightness(1) contrast(1);
+    }
+    50% {
+        transform: rotate(-3deg) scale(1.02);
+        filter: brightness(1.1) contrast(1.1);
+    }
+}
+
+/* THEATRICAL MOTTO EXPLOSION */
+.motto-explosion {
+    position: absolute;
+    top: 50%;
+    right: 10%;
+    transform: translateY(-50%) rotate(2deg);
+    z-index: 60;
+    max-width: 500px;
+    animation: mottoSophistication 10s ease-in-out infinite;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 30px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    backdrop-filter: blur(12px) saturate(1.1);
+}
+
+.motto-main {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    line-height: 1.3;
+    color: #D4AF37;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.motto-emphasis {
+    color: #FFD700;
+    font-weight: 900;
+    text-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+    background: linear-gradient(45deg, #D4AF37, #FFD700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.motto-translation {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(212, 175, 55, 0.8);
+    letter-spacing: 2px;
+    text-align: right;
+    font-style: italic;
+}
+
+@keyframes mottoSophistication {
+    0%, 100% {
+        transform: translateY(-50%) rotate(2deg);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        transform: translateY(-55%) rotate(1deg);
+        box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+    }
+}
+
+/* COLLAGE OF OVERLAPPING IMAGES */
+.image-collage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 20;
+}
+
+.collage-piece {
+    position: absolute;
+    border-radius: 0;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.6s ease;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.7);
+    border: 2px solid rgba(212, 175, 55, 0.3);
+    background: linear-gradient(45deg, rgba(0,0,0,0.2), rgba(212,175,55,0.1));
+}
+
+.piece-1 {
+    width: 300px;
+    height: 400px;
+    top: 20%;
+    left: 35%;
+    transform: rotate(-12deg);
+    z-index: 25;
+}
+
+.piece-2 {
+    width: 250px;
+    height: 350px;
+    bottom: 15%;
+    left: 15%;
+    transform: rotate(8deg);
+    z-index: 23;
+}
+
+.piece-3 {
+    width: 200px;
+    height: 280px;
+    top: 40%;
+    right: 25%;
+    transform: rotate(-5deg);
+    z-index: 24;
+}
+
+.collage-piece:hover {
+    transform: rotate(0deg) scale(1.08);
+    box-shadow: 0 35px 100px rgba(0, 0, 0, 0.8), 0 0 40px rgba(212, 175, 55, 0.4);
+    z-index: 100;
+    border-color: #FFD700;
+}
+
+.collage-piece img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.3) saturate(0.8) brightness(0.7) sepia(0.1);
+    transition: filter 0.6s ease;
+}
+
+.collage-piece:hover img {
+    filter: contrast(1.4) saturate(1.1) brightness(0.9) sepia(0.2);
+}
+
+.piece-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #D4AF37;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    padding: 15px 20px;
+    backdrop-filter: blur(15px);
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+    transform: translateY(100%);
+    opacity: 0;
+    transition: all 0.4s ease;
+    text-align: center;
+}
+
+.collage-piece:hover .piece-label {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* SCATTERED NAVIGATION AS DESIGN ELEMENTS */
+.scattered-nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 70;
+    pointer-events: none;
+}
+
+.nav-scatter {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #D4AF37;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(15px) saturate(1.2);
+    padding: 18px 25px;
+    border-radius: 0;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    pointer-events: all;
+    min-width: 140px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.nav-scatter:hover {
+    background: rgba(212, 175, 55, 0.2);
+    transform: scale(1.08) rotate(-1deg);
+    box-shadow: 0 20px 50px rgba(212, 175, 55, 0.3), 0 0 30px rgba(255, 215, 0, 0.2);
+    border-color: #FFD700;
+    color: #FFD700;
+}
+
+.nav-number {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    color: #8B1A1A;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.nav-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 3px;
+}
+
+.nav-descriptor {
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    font-weight: 300;
+    color: rgba(212, 175, 55, 0.7);
+    letter-spacing: 1px;
+    font-style: italic;
+    transition: color 0.3s ease;
+}
+
+/* SCATTERED POSITIONS */
+.nav-film { top: 12%; left: 8%; transform: rotate(-5deg); }
+.nav-work { top: 8%; right: 15%; transform: rotate(3deg); }
+.nav-book { bottom: 35%; left: 5%; transform: rotate(7deg); }
+.nav-music { bottom: 15%; left: 45%; transform: rotate(-3deg); }
+.nav-soul { top: 35%; left: 75%; transform: rotate(4deg); }
+.nav-dates { bottom: 25%; right: 8%; transform: rotate(-6deg); }
+.nav-contact { top: 65%; left: 10%; transform: rotate(2deg); }
+
+/* FLOATING THEATRICAL QUOTES */
+.floating-theater {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 30;
+    pointer-events: none;
+}
+
+.theater-quote {
+    position: absolute;
+    max-width: 220px;
+    animation: sophisticatedFloat 12s ease-in-out infinite;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    backdrop-filter: blur(12px) saturate(1.1);
+}
+
+.quote-text {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-weight: 700;
+    line-height: 1.0;
+    color: #D4AF37;
+    text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.8);
+    margin-bottom: 10px;
+    font-style: italic;
+}
+
+.quote-author {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    color: #8B1A1A;
+    letter-spacing: 1px;
+    text-align: right;
+}
+
+.quote-1 {
+    top: 25%;
+    right: 5%;
+    transform: rotate(-10deg);
+    animation-delay: 0s;
+}
+
+.quote-2 {
+    bottom: 30%;
+    right: 30%;
+    transform: rotate(5deg);
+    animation-delay: 3s;
+}
+
+.quote-3 {
+    top: 70%;
+    right: 12%;
+    transform: rotate(-3deg);
+    animation-delay: 6s;
+}
+
+@keyframes sophisticatedFloat {
+    0%, 100% {
+        transform: rotate(var(--rotation, 0deg)) translateY(0px);
+        opacity: 0.9;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        transform: rotate(calc(var(--rotation, 0deg) + 1deg)) translateY(-10px);
+        opacity: 1;
+        box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+    }
+}
+
+/* GRADIENT EXPLOSIONS */
+.gradient-chaos {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.gradient-blast {
+    position: absolute;
+    border-radius: 50%;
+    animation: luxuryGlow 12s ease-in-out infinite;
+}
+
+.blast-1 {
+    width: 400px;
+    height: 400px;
+    top: 10%;
+    right: 20%;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+    animation-delay: 0s;
+}
+
+.blast-2 {
+    width: 350px;
+    height: 350px;
+    bottom: 20%;
+    left: 10%;
+    background: radial-gradient(circle, rgba(139, 26, 26, 0.2) 0%, transparent 70%);
+    animation-delay: 4s;
+}
+
+.blast-3 {
+    width: 300px;
+    height: 300px;
+    top: 60%;
+    left: 60%;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+    animation-delay: 8s;
+}
+
+@keyframes luxuryGlow {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.2;
+    }
+    33% {
+        transform: scale(1.1);
+        opacity: 0.4;
+    }
+    66% {
+        transform: scale(0.9);
+        opacity: 0.3;
+    }
+}
+
+/* ROTATED TEXT ELEMENTS */
+.rotated-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 15;
+    pointer-events: none;
+}
+
+.rotate-text {
+    position: absolute;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(12px, 1.5vw, 18px);
+    font-weight: 700;
+    letter-spacing: 6px;
+    color: rgba(212, 175, 55, 0.3);
+    text-transform: uppercase;
+    animation: elegantRotation 15s linear infinite;
+}
+
+.rotate-1 {
+    top: 30%;
+    left: 70%;
+    transform: rotate(90deg);
+    animation-delay: 0s;
+}
+
+.rotate-2 {
+    bottom: 40%;
+    right: 5%;
+    transform: rotate(-90deg);
+    animation-delay: 4s;
+}
+
+.rotate-3 {
+    top: 15%;
+    left: 25%;
+    transform: rotate(45deg);
+    animation-delay: 8s;
+}
+
+@keyframes elegantRotation {
+    from {
+        opacity: 0.3;
+        transform: rotate(var(--start-rotation)) translateY(0px);
+    }
+    50% {
+        opacity: 0.5;
+        transform: rotate(calc(var(--start-rotation) + 3deg)) translateY(-5px);
+    }
+    to {
+        opacity: 0.3;
+        transform: rotate(var(--start-rotation)) translateY(0px);
+    }
+}
+
+/* DECORATIVE CHAOS ELEMENTS */
+.decorative-chaos {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.chaos-line {
+    position: absolute;
+    background: linear-gradient(45deg, rgba(212, 175, 55, 0.3), rgba(255, 215, 0, 0.2));
+    animation: luxuryLineFlow 8s ease-in-out infinite;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+.line-1 {
+    width: 200px;
+    height: 2px;
+    top: 40%;
+    left: 20%;
+    transform: rotate(25deg);
+    animation-delay: 0s;
+}
+
+.line-2 {
+    width: 150px;
+    height: 3px;
+    bottom: 30%;
+    right: 20%;
+    transform: rotate(-15deg);
+    animation-delay: 2s;
+}
+
+.line-3 {
+    width: 100px;
+    height: 1px;
+    top: 70%;
+    left: 50%;
+    transform: rotate(60deg);
+    animation-delay: 4s;
+}
+
+.chaos-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.8);
+    animation: luxuryDotPulse 6s ease-in-out infinite;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+}
+
+.dot-1 {
+    top: 20%;
+    left: 60%;
+    animation-delay: 1s;
+}
+
+.dot-2 {
+    bottom: 25%;
+    left: 40%;
+    animation-delay: 3s;
+}
+
+.dot-3 {
+    top: 50%;
+    right: 15%;
+    animation-delay: 5s;
+}
+
+@keyframes luxuryLineFlow {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scale(1) rotate(var(--rotation, 0deg));
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.05) rotate(calc(var(--rotation, 0deg) + 2deg));
+    }
+}
+
+@keyframes luxuryDotPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: scale(1.3);
+        opacity: 1;
+    }
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1024px) {
+    /* Reduce ink complexity on tablets */
+    .ink-blob {
+        animation-duration: 20s !important;
+        opacity: 0.3 !important;
+        filter: blur(4px) !important;
+    }
+    
+    .blob-7,
+    .blob-8,
+    .blob-9,
+    .blob-10 {
+        display: none;
+    }
+    
+    .collage-piece {
+        width: 80% !important;
+        height: 250px !important;
+        position: relative !important;
+        transform: none !important;
+        margin: 20px auto;
+        display: block;
+    }
+    
+    .image-collage {
+        position: static;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 50px 20px;
+        height: auto;
+    }
+    
+    .diagonal-title {
+        position: static;
+        transform: none;
+        text-align: center;
+        margin: 30px 20px;
+    }
+    
+    .motto-explosion {
+        position: static;
+        transform: none;
+        text-align: center;
+        margin: 30px 20px;
+        max-width: none;
+    }
+    
+    .scattered-nav {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        padding: 50px 20px;
+        height: auto;
+    }
+    
+    .nav-scatter {
+        position: static !important;
+        transform: none !important;
+    }
+    
+    .chaos-container {
+        height: auto;
+        overflow: visible;
+    }
+    
+    .floating-theater,
+    .gradient-chaos,
+    .rotated-elements,
+    .decorative-chaos {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Minimal ink on mobile */
+    .ink-blob {
+        animation-duration: 15s !important;
+        opacity: 0.2 !important;
+        transform: scale(0.7) !important;
+        filter: blur(5px) !important;
+    }
+    
+    .blob-3,
+    .blob-4,
+    .blob-5,
+    .blob-6,
+    .blob-7,
+    .blob-8,
+    .blob-9,
+    .blob-10 {
+        display: none;
+    }
+    
+    .title-zuzi {
+        font-size: 60px !important;
+    }
+    
+    .title-secrets {
+        font-size: 50px !important;
+    }
+    
+    .motto-main {
+        font-size: 24px !important;
+    }
+    
+    .scattered-nav {
+        grid-template-columns: 1fr;
+    }
+}

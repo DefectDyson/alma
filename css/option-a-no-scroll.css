@@ -1,0 +1,176 @@
+/* Option A: Remove Scrolling - Pure Fit Approach */
+/* Replaces scroll-effects.css for elegant no-scroll solution */
+
+/* Remove all scrolling from story panels */
+.story-panel {
+    overflow: hidden; /* Remove scrolling completely */
+    scroll-behavior: smooth;
+}
+
+/* Remove the bad fade gradient entirely */
+.story-panel::before {
+    display: none;
+}
+
+/* Redesign soul-swarm-container for perfect fit */
+.soul-swarm-container {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 180px); /* Account for navigation space */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 20px 40px;
+    gap: clamp(20px, 3vh, 40px);
+    box-sizing: border-box;
+}
+
+/* Elegant headline scaling */
+.soul-headline {
+    position: relative;
+    width: 100%;
+    max-width: 90vw;
+    background: linear-gradient(90deg, #d4af37 0%, #ffb6c1 50%, #ff6b6b 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: clamp(18px, 2.5vh, 36px); /* Responsive to viewport height */
+    font-weight: 300;
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+    font-style: italic;
+    text-align: center;
+    animation: goldShimmer 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.3));
+    z-index: 10;
+    margin-bottom: 0;
+}
+
+/* Perfect-fit text content */
+.soul-text-swarm {
+    position: relative;
+    width: 100%;
+    max-width: none; /* Use full available width */
+    background: linear-gradient(90deg, #d4af37 0%, #ffb6c1 50%, #ff6b6b 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: clamp(12px, 1.8vh, 22px); /* Scale with viewport height */
+    font-weight: 300;
+    letter-spacing: 0.3px;
+    line-height: 1.5;
+    font-style: normal;
+    text-align: center;
+    animation: goldShimmer 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.2));
+    z-index: 10;
+    overflow: hidden;
+    max-height: calc(60vh); /* Ensure text doesn't overflow */
+}
+
+/* Canvas list optimization for perfect fit */
+.canvas-list {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(8px, 1.2vh, 16px);
+    max-height: calc(60vh);
+    justify-content: center;
+}
+
+.canvas-item {
+    font-size: clamp(11px, 1.6vh, 18px);
+    line-height: 1.4;
+    text-align: center;
+    margin: 0;
+}
+
+/* Fill gap elements - more compact */
+.fill-gap {
+    display: inline-block;
+    border-bottom: 1px dotted rgba(212, 175, 55, 0.4);
+    min-width: 60px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 0 2px;
+}
+
+.fill-gap:hover {
+    border-bottom-color: rgba(212, 175, 55, 0.8);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.fill-gap.filled {
+    border-bottom: none;
+    font-style: italic;
+    min-width: auto;
+    transition: all 0.3s ease;
+    -webkit-text-fill-color: initial !important;
+    background: none !important;
+    color: rgba(212, 175, 55, 0.9);
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+/* Remove mix-blend-mode issue */
+.section-page.active ~ nav {
+    mix-blend-mode: normal;
+}
+
+/* Ensure story container fits perfectly */
+.story-container {
+    position: absolute;
+    top: 90px;
+    bottom: 60px;
+    left: 180px;
+    right: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    overflow: hidden;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+    .soul-swarm-container {
+        height: calc(100vh - 160px);
+        padding: 15px 20px;
+        gap: clamp(15px, 2vh, 25px);
+    }
+    
+    .soul-headline {
+        font-size: clamp(16px, 3vh, 28px);
+    }
+    
+    .soul-text-swarm {
+        font-size: clamp(11px, 2vh, 18px);
+        max-height: calc(65vh);
+    }
+    
+    .story-container {
+        top: 80px;
+        bottom: 60px;
+        left: 20px;
+        right: 20px;
+    }
+}
+
+/* High-resolution display optimization */
+@media (min-height: 900px) {
+    .soul-headline {
+        font-size: clamp(24px, 3vh, 42px);
+    }
+    
+    .soul-text-swarm {
+        font-size: clamp(14px, 2.2vh, 26px);
+        line-height: 1.6;
+    }
+}
