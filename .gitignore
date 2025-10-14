@@ -1,26 +1,15 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
 # Python
 venv/
 __pycache__/
 *.py[cod]
 *$py.class
-*.so
-.Python
-env/
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
 
 # AI/ML Tools
 Real-ESRGAN/
@@ -36,8 +25,22 @@ minimal-gallery.html
 photo-only.html
 index-selection.html
 
-# Scripts (build/development scripts)
+# Scripts und Konfiguration
 scripts/
+claude-flow
+claude-flow.bat
+claude-flow.ps1
+claude-flow.config.json
+api-proxy.js
+*.md
+!docs/README.md
+
+# Memory/Inspiration
+memory/
+Inspiration/
+
+# JavaScript (nicht benötigt für statische Site)
+js/
 
 # OS
 .DS_Store
