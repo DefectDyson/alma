@@ -39,9 +39,6 @@ api-proxy.js
 memory/
 Inspiration/
 
-# JavaScript (nicht benötigt für statische Site)
-js/
-
 # OS
 .DS_Store
 Thumbs.db
