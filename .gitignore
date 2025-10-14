@@ -4,6 +4,12 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 package-lock.json
+package.json
+
+# Deployment configs
+railway.json
+start-v2.sh
+*.mangle
 
 # Python
 venv/
