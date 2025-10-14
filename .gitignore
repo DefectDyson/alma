@@ -17,6 +17,8 @@ Real-ESRGAN/
 # Development/Testing
 test-*.html
 test*.html
+server.js
+validate-resources.js
 Zuzi_Website_v2/
 
 # Alte/nicht verwendete HTML-Dateien
@@ -33,6 +35,7 @@ claude-flow.ps1
 claude-flow.config.json
 api-proxy.js
 *.md
+!README.md
 !docs/README.md
 
 # Memory/Inspiration
